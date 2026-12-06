@@ -1,5 +1,9 @@
 ## [Unreleased]
 
+### Features
+
+- add DocForge (`doc_forge/`): read-only doc-to-implementation sync audit agent with README accuracy, stale-reference, and man page coverage checks
+
 ## [0.5.0]
 
 ### Features

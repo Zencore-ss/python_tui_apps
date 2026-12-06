@@ -1,0 +1,11 @@
+[project]
+name="doc-forge"
+version="0.1.0"
+requires-python=">=3.11"
+dependencies=[]
+
+[project.scripts]
+doc-forge="doc_forge:main"
+
+[tool.setuptools]
+py-modules=["doc_forge"]
