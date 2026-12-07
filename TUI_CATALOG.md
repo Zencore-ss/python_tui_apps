@@ -11,6 +11,7 @@ The repository contains independent applications. Each application has its own s
 	| DiskScope | `disk_scope/` | `disk-scope` |
 | TaskForge | `task_forge/` | `task-forge` |
 | BinaryScope | `binary_scope/` | `binary-scope` |
+| wrench-ledger | `business/` | `wrench-ledger` |
 
 The Termux launcher installer lives in `termux_tui_suite/install_launchers.sh`.
 

@@ -1,5 +1,9 @@
 ## [Unreleased]
 
+### Features
+
+- add `business/` app: wrench-ledger, an offline-first invoicing/billing CLI + Textual TUI for a solo mobile bike mechanic (MN sales tax on parts only, quotes, sequential invoices, monthly/hourly reports, md/txt/csv/html export)
+
 ## [0.5.0]
 
 ### Features
