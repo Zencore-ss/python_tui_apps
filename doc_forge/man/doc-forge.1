@@ -1,0 +1,66 @@
+.TH DOC-FORGE 1 "2026-05-17" "DocForge 0.1.0" "User Commands"
+.SH NAME
+doc-forge \- audit repositories for document-to-implementation drift
+.SH SYNOPSIS
+.B doc-forge
+.RI [ --json ]
+.RI [ --include-archives ]
+.I command
+.RI [ path ... ]
+.SH DESCRIPTION
+.B doc-forge
+is a read-only audit agent that keeps documentation synchronized with the
+implementation. It scans one or more repositories and reports where
+documentation is stale or incorrect relative to the actual code.
+.PP
+The agent never modifies the target repository. It exits with status 1 when
+any finding is reported, so it can gate continuous integration.
+.SH COMMANDS
+.TP
+.B check
+Run all checks on each given repository. This is the default command when no
+subcommand is given.
+.TP
+.B readme
+Check that the root README only references files that exist and that every
+declared console entry point resolves to a real module and function.
+.TP
+.B stale
+Scan Markdown files for links and path references that point at files which
+no longer exist.
+.TP
+.B man
+Check that every console entry point declared in
+.B pyproject.toml
+has a matching man page under
+.B man/
+and that the man page documents each long option the CLI accepts.
+.SH OPTIONS
+.TP
+.B --json
+Emit machine-readable JSON instead of human-readable text.
+.TP
+.B --include-archives
+Also scan
+.B archives/
+directories, which are skipped by default.
+.TP
+.BI path " ..."
+Repository roots to audit. Defaults to the current directory.
+.SH EXIT STATUS
+.TP
+.B 0
+No findings were reported.
+.TP
+.B 1
+At least one finding was reported, or a given path is not a directory.
+.SH EXAMPLES
+.TP
+Audit the current repository:
+.B doc-forge check
+.TP
+Audit several repositories and emit JSON:
+.B doc-forge --json check ~/src/semver-forge ~/src/PKGForge
+.SH SEE ALSO
+The per-repository README files audited by this tool; see the DocForge
+README.md in the python_tui_apps repository for the exact check semantics.
